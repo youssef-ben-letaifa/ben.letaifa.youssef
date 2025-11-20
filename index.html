@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youssef BEN LETAIFA | AI Engineer & Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Youssef BEN LETAIFA - AI Engineering specializing in computer vision, Deep Learning, and LLM-Attention. Explore my projects in AI, mobile, and computer vision." />
+  <meta name="author" content="Youssef BEN LETAIFA" />
+  <meta name="keywords" content="AI Engineering, Computer Vision, Deep Learning, LLM , Web Development, Mobile Development, attetion" />
+  
+  <meta property="og:title" content="Youssef BEN LETAIFA | AI Engineering & Deep Learning" />
+  <meta property="og:description" content="Portfolio showcasing AI, mobile, and web development projects by Youssef BEN LETAIFA" />
+  <meta property="og:type" content="website" />
+  
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    
+    /* Design System */
+    :root {
+      --background: 217 19% 6%;
+      --foreground: 0 0% 96%;
+      --card: 217 19% 9%;
+      --card-foreground: 0 0% 96%;
+      --popover: 217 19% 9%;
+      --popover-foreground: 0 0% 96%;
+      --primary: 207 90% 56%;
+      --primary-foreground: 0 0% 100%;
+      --primary-glow: 207 90% 66%;
+      --secondary: 217 19% 14%;
+      --secondary-foreground: 0 0% 96%;
+      --muted: 217 19% 14%;
+      --muted-foreground: 215 16% 57%;
+      --accent: 185 100% 50%;
+      --accent-foreground: 217 19% 6%;
+      --destructive: 0 84% 60%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 217 19% 15%;
+      --input: 217 19% 15%;
+      --ring: 207 90% 56%;
+      --radius: 1.375rem;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Utility Classes */
+    .glow-text {
+      text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+    }
+    
+    .hover-lift {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-4px);
+    }
+    
+    .shadow-glow-sm {
+      box-shadow: 0 2px 8px 0 hsl(207 90% 56% / 0.15);
+    }
+    
+    .shadow-glow {
+      box-shadow: 0 0 40px hsl(207 90% 66% / 0.4);
+    }
+    
+    .shadow-glow-lg {
+      box-shadow: 0 10px 40px 0 hsl(207 90% 56% / 0.25);
+    }
+    
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, hsl(220 80% 40%), hsl(207 90% 56%), hsl(185 100% 50%));
+    }
+    
+    /* Animations */
+    @keyframes float-pulse {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+      50% { transform: translate(10px, 10px) scale(1.05); opacity: 0.3; }
+    }
+    
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 0.15; filter: blur(100px); }
+      50% { opacity: 0.25; filter: blur(120px); }
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes slide-in-right {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    
+    .animate-float-pulse { animation: float-pulse 8s ease-in-out infinite; }
+    .animate-glow-pulse { animation: glow-pulse 6s ease-in-out infinite; }
+    .animate-gradient-shift { animation: gradient-shift 3s ease infinite; }
+    .animate-slide-up { animation: slide-up 0.6s ease-out; }
+    .animate-slide-in-right { animation: slide-in-right 0.3s ease-out; }
+    
+    /* Header Styles */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: hsl(var(--background) / 0.8);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid hsl(var(--border));
+      box-shadow: 0 2px 8px 0 hsl(207 90% 56% / 0.15);
+    }
+    
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 5rem;
+    }
+    
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: hsl(var(--primary));
+      text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .logo:hover {
+      transform: scale(1.05);
+    }
+    
+    nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    nav a {
+      padding: 0.5rem 1rem;
+      color: hsl(var(--muted-foreground));
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+    
+    nav a:hover {
+      color: hsl(var(--primary));
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: hsl(var(--primary));
+      transition: width 0.3s;
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, hsl(220 80% 40%), hsl(207 90% 56%), hsl(185 100% 50%));
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px hsl(207 90% 66% / 0.4);
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: hsl(var(--primary));
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+    
+    .mobile-nav {
+      display: none;
+      padding: 1rem 0;
+      border-top: 1px solid hsl(var(--border));
+      animation: slide-up 0.3s ease-out;
+    }
+    
+    .mobile-nav.open {
+      display: block;
+    }
+    
+    .mobile-nav a {
+      display: block;
+      padding: 0.75rem 1rem;
+      color: hsl(var(--muted-foreground));
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    
+    .mobile-nav a:hover {
+      color: hsl(var(--primary));
+      background: hsl(var(--secondary) / 0.5);
+    }
+    
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    
+    /* Section Styles */
+    section {
+      padding: 5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    section h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    
+    section h2 .text-primary {
+      color: hsl(var(--primary));
+    }
+    
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 5rem;
+    }
+    
+    .hero-content {
+      max-width: 56rem;
+      text-align: center;
+      animation: slide-up 0.6s ease-out;
+    }
+    
+    .hero h1 {
+      font-size: 5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, hsl(220 80% 40%), hsl(207 90% 56%), hsl(185 100% 50%));
+      background-size: 200% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient-shift 3s ease infinite;
+      margin-bottom: 1rem;
+    }
+    
+    .hero h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: hsl(var(--foreground) / 0.9);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    .hero p {
+      font-size: 1.25rem;
+      color: hsl(var(--muted-foreground));
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    
+    .btn-outline {
+      padding: 0.75rem 1.5rem;
+      border: 2px solid hsl(var(--primary));
+      color: hsl(var(--primary));
+      background: transparent;
+      border-radius: var(--radius);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn-outline:hover {
+      background: hsl(var(--primary) / 0.1);
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    
+    .social-link {
+      width: 3rem;
+      height: 3rem;
+      border: 1px solid hsl(var(--border));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: hsl(var(--foreground));
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .social-link:hover {
+      border-color: hsl(var(--primary));
+      background: hsl(var(--primary) / 0.1);
+      transform: translateY(-4px);
+    }
+    
+    /* Cards */
+    .card {
+      background: hsl(var(--card));
+      border: 1px solid hsl(var(--border));
+      border-radius: 1.5rem;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    
+    .card:hover {
+      border-color: hsl(var(--primary) / 0.5);
+      box-shadow: 0 2px 8px 0 hsl(207 90% 56% / 0.15);
+    }
+    
+    /* Grid Layouts */
+    .grid {
+      display: grid;
+      gap: 2rem;
+    }
+    
+    .grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+    .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+    
+    /* Badge */
+    .badge {
+      display: inline-block;
+      background: hsl(var(--secondary) / 0.8);
+      color: hsl(var(--foreground));
+      padding: 0.5rem 1rem;
+      border-radius: 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid hsl(var(--border));
+      transition: all 0.2s;
+    }
+    
+    .badge:hover {
+      background: hsl(var(--primary) / 0.2);
+      color: hsl(var(--primary));
+    }
+    
+    /* Form Styles */
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: hsl(var(--secondary));
+      border: 1px solid hsl(var(--border));
+      border-radius: 0.5rem;
+      color: hsl(var(--foreground));
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: hsl(var(--primary));
+    }
+    
+    textarea {
+      resize: none;
+      min-height: 150px;
+    }
+    
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+    }
+    
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid hsl(var(--border));
+      background: hsl(var(--background) / 0.5);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      color: hsl(var(--muted-foreground));
+    }
+    
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .heart-icon {
+      color: hsl(var(--primary));
+      display: inline-block;
+      margin: 0 0.25rem;
+    }
+    
+    /* Background Effects */
+    .glow-effect {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    
+    .glow-primary {
+      background: hsl(var(--primary));
+      animation: float-pulse 8s ease-in-out infinite;
+    }
+    
+    .glow-accent {
+      background: hsl(var(--accent));
+      animation: glow-pulse 6s ease-in-out infinite;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .mobile-menu-btn { display: block; }
+      .hero h1 { font-size: 3rem; }
+      .hero h2 { font-size: 1.5rem; }
+      .grid-cols-2, .grid-cols-3 { grid-template-columns: 1fr; }
+      section { padding: 3rem 0; }
+      section h2 { font-size: 2rem; }
+      .container { padding: 0 1rem; }
+    }
+    
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.5rem; }
+      .hero-buttons { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // SVG Icons Component
+    const Icons = {
+      Menu: () => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      ),
+      X: () => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      ),
+      ArrowRight: () => (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      ),
+      Github: () => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+        </svg>
+      ),
+      Linkedin: () => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+        </svg>
+      ),
+      Mail: () => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+      ),
+      Heart: () => (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+      ),
+      Brain: () => (
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
+          <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
+        </svg>
+      ),
+      Code: () => (
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+      ),
+      Rocket: () => (
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+          <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+          <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+          <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+        </svg>
+      ),
+      Calendar: () => (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+      ),
+      Briefcase: () => (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+      ),
+      ExternalLink: () => (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      ),
+      MapPin: () => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+      ),
+      Send: () => (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      ),
+      Award: () => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="12" cy="8" r="7"></circle>
+          <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+        </svg>
+      )
+    };
+
+    // Header Component
+    const Header = () => {
+      const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+      const navLinks = [
+        { label: "Home", href: "#home" },
+        { label: "About", href: "#about" },
+        { label: "Skills", href: "#skills" },
+        { label: "Experience", href: "#experience" },
+        { label: "Projects", href: "#projects" },
+        { label: "Certifications", href: "#certifications" },
+      ];
+
+      const scrollToSection = (e, href) => {
+        e.preventDefault();
+        const element = document.querySelector(href);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+          setIsMenuOpen(false);
+        }
+      };
+
+      return (
+        <header>
+          <div className="header-container">
+            <a 
+              href="#home" 
+              onClick={(e) => scrollToSection(e, "#home")}
+              className="logo"
+            >
+              Youssef
+            </a>
+
+            <nav>
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => scrollToSection(e, link.href)}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <a href="#contact" onClick={(e) => scrollToSection(e, "#contact")} className="btn-primary" style={{ display: window.innerWidth >= 768 ? 'inline-block' : 'none' }}>
+                Get In Touch
+              </a>
+
+              <button
+                className="mobile-menu-btn"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                aria-label="Toggle menu"
+              >
+                {isMenuOpen ? <Icons.X /> : <Icons.Menu />}
+              </button>
+            </div>
+          </div>
+
+          <div className={`mobile-nav ${isMenuOpen ? 'open' : ''}`}>
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => scrollToSection(e, link.href)}
+              >
+                {link.label}
+              </a>
+            ))}
+            <a 
+              href="#contact" 
+              onClick={(e) => scrollToSection(e, "#contact")}
+              style={{ margin: '1rem', display: 'block' }}
+            >
+              <button className="btn-primary" style={{ width: '100%' }}>Get In Touch</button>
+            </a>
+          </div>
+        </header>
+      );
+    };
+
+    // Hero Component
+    const Hero = () => {
+      return (
+        <section id="home" className="hero">
+          <div className="glow-effect glow-primary" style={{ top: '5rem', left: '2.5rem', width: '24rem', height: '24rem', filter: 'blur(120px)', opacity: 0.2 }}></div>
+          <div className="glow-effect glow-accent" style={{ bottom: '5rem', right: '2.5rem', width: '20rem', height: '20rem', filter: 'blur(100px)', opacity: 0.2 }}></div>
+          
+          <div className="hero-content">
+            <p style={{ color: 'hsl(var(--primary))', fontSize: '1.125rem', fontWeight: 600, marginBottom: '1rem' }}>Hello, I'm</p>
+            <h1>Youssef BEN LETAIFA</h1>
+            <h2>AI Engineering, Computer Vision & Deep Learning</h2>
+            <p>
+              Software Engineering specializing in Artificial Intelligence, Deep Learning, Attention , LLM & Computer Vision. 
+              Passionate about building high-impact, scalable solutions that transform ideas into reality.
+            </p>
+
+            <div className="hero-buttons">
+              <a href="#projects" className="btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center' }}>
+                View My Work
+                <Icons.ArrowRight />
+              </a>
+              <a href="#contact" className="btn-outline">
+                Contact Me
+              </a>
+              <a href="https://drive.google.com/file/d/1dRY-Rz-vnV_m2DwmD0dkD36IAU7Y7lJJ/view?usp=sharing" className="btn-outline">
+                My Resume
+              </a>
+            </div>
+
+            <div className="social-links">
+              <a href="https://github.com/youssef-ben-letaifa" target="_blank" rel="noopener noreferrer" className="social-link hover-lift">
+                <Icons.Github />
+              </a>
+              <a href="https://www.linkedin.com/in/youssefbenletaifa/" target="_blank" rel="noopener noreferrer" className="social-link hover-lift">
+                <Icons.Linkedin />
+              </a>
+              <a href="mailto:youssef.benletaifa@intek.u-jendouba.tn" className="social-link hover-lift">
+                <Icons.Mail />
+              </a>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // About Component
+    const About = () => {
+      const highlights = [
+        {
+          icon: <Icons.Brain />,
+          title: "AI & Machine Learning",
+          description: "Specialized in computer vision, LLMs, and attention-based neural architectures"
+        },
+        {
+          icon: <Icons.Code />,
+          title: "Full-Stack Development",
+          description: "Building scalable, real-time AI applications across web, mobile, and embedded systems"
+        },
+        {
+          icon: <Icons.Rocket />,
+          title: "Innovator & Problem Solver",
+          description: "Driven to design intelligent, efficient solutions for complex real-world challenges"
+        }
+      ];
+
+      return (
+        <section id="about">
+          <div className="glow-effect glow-accent" style={{ top: '50%', left: '25%', width: '18rem', height: '18rem', filter: 'blur(100px)', opacity: 0.1 }}></div>
+          
+          <div className="container">
+            <h2>About <span className="text-primary">Me</span></h2>
+            <p style={{ textAlign: 'center', color: 'hsl(var(--muted-foreground))', fontSize: '1.125rem', maxWidth: '42rem', margin: '0 auto 4rem' }}>
+              Dedicated to pushing the boundaries of what's possible with artificial intelligence
+            </p>
+
+            <div className="grid grid-cols-2" style={{ gap: '3rem', alignItems: 'center', marginBottom: '4rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                <p style={{ fontSize: '1.125rem', lineHeight: 1.7 }}>
+                  I am a Software Engineer specializing in AI engineering, computer vision, and LLM/Attention-based systems, with experience building real-time intelligent applications using PyTorch, TensorFlow, and MediaPipe. 
+                </p>
+                <p style={{ fontSize: '1.125rem', lineHeight: 1.7 }}>
+                 My background includes certifications in cybersecurity, healthcare systems, medical software, and deep learning from leading institutions such as the University of London, Johns Hopkins, Yale, IBM, and NVIDIA. With additional experience in embedded systems and CAD tools, I bridge software, hardware, and AI to create innovative, scalable, and reliable solutions.
+                </p>
+                <p style={{ fontSize: '1.125rem', lineHeight: 1.7 }}>
+                  I have also held leadership roles in student clubs, strengthening my teamwork and communication skills. I am passionate about developing secure, impactful technologies at the intersection of AI, robotics, and healthcare innovation.
+                </p>
+              </div>
+
+              <div style={{ position: 'relative' }}>
+                <div style={{ width: '100%', aspectRatio: '1', borderRadius: '1.5rem', background: 'linear-gradient(135deg, hsl(220 80% 40%), hsl(207 90% 56%), hsl(185 100% 50%))', opacity: 0.2, position: 'absolute', inset: '-1rem', filter: 'blur(2rem)' }}></div>
+                <div className="card" style={{ position: 'relative', width: '100%', aspectRatio: '1', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 40px 0 hsl(207 90% 56% / 0.25)' }}>
+                  <div style={{ textAlign: 'center' }}>
+                    <div style={{ fontSize: '4rem', fontWeight: 900, color: 'hsl(var(--primary))', textShadow: '0 0 20px hsl(var(--primary) / 0.5)' }}>AI</div>
+                    <div style={{ fontSize: '1.5rem', fontWeight: 700 }}>Engineer</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3">
+              {highlights.map((item, index) => (
+                <div key={index} className="card hover-lift shadow-glow-sm">
+                  <div style={{ color: 'hsl(var(--primary))', marginBottom: '1rem' }}>{item.icon}</div>
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem' }}>{item.title}</h3>
+                  <p style={{ color: 'hsl(var(--muted-foreground))' }}>{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // Skills Component
+    const Skills = () => {
+      const skillCategories = [
+        {
+          title: "AI & Machine Learning",
+          skills: ["Deep Learning", "Neural Networks", "Computer Vision", "NLP", "TensorFlow", "PyTorch", "Keras", "scikit-learn", "LLMs", "Generative AI"]
+        },
+        {
+          title: "Programming Languages",
+          skills: ["Python", "JavaScript", "Java", "C++", "SQL"]
+        },
+        {
+          title: "Web Development",
+          skills: ["React", "Node.js", "Flask", "Frontend Development", "Backend Development", "API Design", "Nginx"]
+        },
+        {
+          title: "Hardware & Embedded",
+          skills: ["Raspberry Pi", "Embedded Systems", "GPIO", "Hardware Integration", "Jetson Nano"]
+        },
+        {
+          title: "Data & Analytics",
+          skills: ["Data Analysis", "Big Data", "Data Visualization", "Google Analytics"]
+        },
+        {
+          title: "CAD & 3D Design",
+          skills: ["AutoCAD", "Fusion 360", "Autodesk Inventor", "3D Modeling", "OpenUSD"]
+        },
+        {
+          title: "Cybersecurity",
+          skills: ["Network Security", "Threat Analysis", "Security Protocols"]
+        },
+        {
+          title: "Cloud & DevOps",
+          skills: ["AWS", "Docker", "CI/CD", "Git", "NVIDIA Omniverse"]
+        }
+      ];
+
+      return (
+        <section id="skills" style={{ background: 'hsl(var(--secondary) / 0.3)' }}>
+          <div className="glow-effect glow-primary" style={{ bottom: '33%', right: '25%', width: '24rem', height: '24rem', filter: 'blur(120px)', opacity: 0.1 }}></div>
+          
+          <div className="container">
+            <h2>My <span className="text-primary">Skills</span></h2>
+            <p style={{ textAlign: 'center', color: 'hsl(var(--muted-foreground))', fontSize: '1.125rem', maxWidth: '42rem', margin: '0 auto 4rem' }}>
+              A comprehensive toolkit spanning multiple domains of technology and innovation
+            </p>
+
+            <div className="grid grid-cols-3">
+              {skillCategories.map((category, index) => (
+                <div key={index} className="card hover-lift shadow-glow-sm">
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem', color: 'hsl(var(--primary))' }}>
+                    {category.title}
+                  </h3>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    {category.skills.map((skill, skillIndex) => (
+                      <span key={skillIndex} className="badge">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // Experience Component
+    const Experience = () => {
+      const experiences = [
+        {
+          title: "AI and Deep Learning Engineer Intern",
+          company: "National Engineering School of Sousse (ENISo)",
+          period: "01 Jul 2025 - 01 Aug 2025",
+          description: "Project: Gesture-Controlled Multimodal Medical Data Integration and Interaction System for the Operating Room Developed a touchless control system for operating rooms, enabling surgeons to manage medical equipment using hand gestures to maintain sterility and enhance efficiency. Designed and implemented a web interface on a Raspberry Pi 5, integrating an RGB camera and Leap Motion Controller for real-time gesture recognition with a pre-trained model. Configured hardware, built software using Flask and Nginx, and enabled device control via GPIO.",
+          achievements: [
+            "Built gesture-controlled interface using Raspberry Pi 5 with RGB camera and Leap Motion",
+            "Implemented pre-trained gesture recognition model with TensorFlow  for low-latency controls",
+            "Created Flask web interface with GPIO hardware control for real-time OR equipment management",
+            "Focused on hygiene, reliability, and deployment in simulated OR conditions"
+          ]
+        },
+        {
+          title: "Biomedical Engineer Intern",
+          company: "Clinique Les Oliviers Sousse - Tunisia",
+          period: "01 Jul 2024 - 30 Jul 2024",
+          description: "Maintained medical machines, reducing downtime by 20%. Installed biomedical equipment, compliance with safety standards. Collaborated with technicians to optimize equipment performance.Maintained medical machines, reducing downtime by 20%. Installed biomedical equipment, compliance with safety standards.",
+          achievements: [
+            "Maintained medical machines, reducing downtime by 20%.",
+            "Installed biomedical equipment, compliance with safety standards.",
+            "Collaborated with technicians to optimize equipment performance",
+          ]
+        },
+        {
+          title: "Biomedical Engineer Intern",
+          company: "Clinique Les Oliviers  Sousse - Tunisia",
+          period: "01 Jul 2023 - 30 Jul 2023",
+          description: "Maintained medical machines, reducing downtime by 20%. Installed biomedical equipment, compliance with safety standards. Collaborated with technicians to optimize equipment performance.Maintained medical machines, reducing downtime by 20%. Installed biomedical equipment, compliance with safety standards.",
+          achievements: [
+            "Maintained medical machines, reducing downtime by 20%.",
+            "Installed biomedical equipment, compliance with safety standards.",
+            "Collaborated with technicians to optimize equipment performance",
+          ]
+        }
+      ];
+
+      return (
+        <section id="experience">
+          <div className="glow-effect glow-accent" style={{ top: '25%', right: '33%', width: '20rem', height: '20rem', filter: 'blur(100px)', opacity: 0.1 }}></div>
+          
+          <div className="container" style={{ maxWidth: '56rem' }}>
+            <h2>My <span className="text-primary">Experience</span></h2>
+            <p style={{ textAlign: 'center', color: 'hsl(var(--muted-foreground))', fontSize: '1.125rem', margin: '0 auto 4rem' }}>
+              Building innovative solutions across healthcare, agriculture, and AI research
+            </p>
+
+            <div>
+              {experiences.map((exp, index) => (
+                <div
+                  key={index}
+                  style={{ 
+                    position: 'relative', 
+                    paddingLeft: '2rem', 
+                    paddingBottom: '2rem', 
+                    borderLeft: '2px solid hsl(var(--border))',
+                    ...(index === experiences.length - 1 && { paddingBottom: 0 })
+                  }}
+                >
+                  <div style={{ 
+                    position: 'absolute', 
+                    left: '-9px', 
+                    top: 0, 
+                    width: '1rem', 
+                    height: '1rem', 
+                    background: 'hsl(var(--primary))', 
+                    borderRadius: '50%',
+                    boxShadow: '0 0 40px hsl(207 90% 66% / 0.4)'
+                  }}></div>
+                  
+                  <div className="card hover-lift shadow-glow-sm">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
+                      <div>
+                        <h3 style={{ fontSize: '1.5rem', fontWeight: 700, color: 'hsl(var(--primary))', marginBottom: '0.25rem' }}>
+                          {exp.title}
+                        </h3>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontWeight: 600 }}>
+                          <Icons.Briefcase />
+                          <span>{exp.company}</span>
+                        </div>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'hsl(var(--muted-foreground))' }}>
+                        <Icons.Calendar />
+                        <span>{exp.period}</span>
+                      </div>
+                    </div>
+                    
+                    <p style={{ marginBottom: '1rem', lineHeight: 1.7 }}>{exp.description}</p>
+                    
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                      {exp.achievements.map((achievement, achIndex) => (
+                        <div key={achIndex} style={{ display: 'flex', gap: '0.5rem', alignItems: 'start' }}>
+                          <span style={{ color: 'hsl(var(--accent))', fontWeight: 700, marginTop: '0.25rem' }}>•</span>
+                          <span style={{ color: 'hsl(var(--muted-foreground))' }}>{achievement}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // Projects Component
+    const Projects = () => {
+      const [activeCategory, setActiveCategory] = useState("All");
+
+      const projects = [
+        {
+          title: "Gesture-Controlled Multimodal Medical Data Integration and Interaction System for the Operating Room",
+          category: "AI & ML",
+          description: "Project: Gesture-Controlled Multimodal Medical Data Integration and Interaction System for the Operating Room Developed a touchless control system for operating rooms, enabling surgeons to manage medical equipment using hand gestures to maintain sterility and enhance efficiency. Designed and implemented a web interface on a Raspberry Pi 5, integrating an RGB camera and Leap Motion Controller for real-time gesture recognition with a pre-trained model. Configured hardware, built software using Flask and Nginx, and enabled device control via GPIO.",
+          tags: ["Computer Vision", "TensorFlow ", "Raspberry Pi 5", "Flask", "Hardware Integration"],
+          github: "https://github.com/youssef-ben-letaifa",
+          demo: "https://youtu.be/kx9WXe1TOjc?si=n8uwyx_1Ne0VEcQP"
+        },
+        {
+          title: "Olivetti Faces Classification",
+          category: "AI & ML",
+          description: "A facial recognition system using the Olivetti Faces dataset, achieving 95%+ accuracy. Implemented with deep learning techniques for robust face classification.",
+          tags: ["Deep Learning", "Computer Vision", "Python", "scikit-learn", "Neural Networks"],
+          github: "https://github.com/youssef-ben-letaifa/Face-Recognition-Olivetti",
+          demo: "https://github.com/youssef-ben-letaifa/Face-Recognition-Olivetti"
+        },
+        {
+          title: "GPT copilot ",
+          category: "AI & ML",
+          description: "An intelligent AI chatbot copilot built with LLM prompt engineering and tool integration capabilities. Demonstrates advanced natural language understanding and response generation.",
+          tags: ["LLMs", "NLP", "Prompt Engineering", "Python", "AI Agents"],
+          github: "https://github.com/youssef-ben-letaifa",
+          demo: "#"
+        },
+        {
+          title: "Next Word Prediction (n-gram)",
+          category: "AI & ML",
+          description: "An NLP model implementing n-gram language modeling for next word prediction. Demonstrates understanding of statistical language modeling techniques.",
+          tags: ["NLP", "Language Modeling", "Python", "Machine Learning"],
+          github: "https://github.com/youssef-ben-letaifa",
+          demo: "#"
+        },
+        {
+          title: "Intelligent Platform for Hack4Food V1.0",
+          category: "Web",
+          description: "An AgriTech platform supporting sustainable agriculture through community-driven innovation. Features knowledge-sharing modules and collaboration tools for farmers and researchers.",
+          tags: ["React", "Node.js", "Full-Stack", "AgriTech", "Community Platform"],
+          github: "https://github.com/youssef-ben-letaifa",
+          demo: "#"
+        },
+        {
+          title: "Industrial Robot Arm (3D Design)",
+          category: "CAD & Design",
+          description: "Comprehensive 3D modeling and simulation of industrial robot arm using advanced CAD tools. Includes kinematic analysis and design optimization.",
+          tags: ["Fusion 360", "AutoCAD", "3D Modeling", "Robotics", "Engineering Design"],
+          github: "https://github.com/youssef-ben-letaifa",
+          demo: "#"
+        }
+      ];
+
+      const categories = ["All", "AI & ML", "Web", "Mobile", "CAD & Design"];
+
+      const filteredProjects = activeCategory === "All" 
+        ? projects 
+        : projects.filter(p => p.category === activeCategory);
+
+      return (
+        <section id="projects" style={{ background: 'hsl(var(--secondary) / 0.3)' }}>
+          <div className="glow-effect glow-primary" style={{ top: '25%', left: '20%', width: '24rem', height: '24rem', filter: 'blur(120px)', opacity: 0.1 }}></div>
+          
+          <div className="container">
+            <h2>Featured <span className="text-primary">Projects</span></h2>
+            <p style={{ textAlign: 'center', color: 'hsl(var(--muted-foreground))', fontSize: '1.125rem', maxWidth: '42rem', margin: '0 auto 2rem' }}>
+              Showcasing innovative solutions across AI, web development, and engineering design
+            </p>
+
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '3rem' }}>
+              {categories.map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  style={{
+                    padding: '0.75rem 1.5rem',
+                    borderRadius: 'var(--radius)',
+                    border: activeCategory === cat ? '2px solid hsl(var(--primary))' : '2px solid hsl(var(--border))',
+                    background: activeCategory === cat ? 'hsl(var(--primary) / 0.1)' : 'transparent',
+                    color: activeCategory === cat ? 'hsl(var(--primary))' : 'hsl(var(--foreground))',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    transition: 'all 0.3s'
+                  }}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-2">
+              {filteredProjects.map((project, index) => (
+                <div key={index} className="card hover-lift shadow-glow-sm" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                  <div style={{ marginBottom: '0.75rem', fontSize: '0.875rem', color: 'hsl(var(--accent))', fontWeight: 600 }}>
+                    {project.category}
+                  </div>
+                  <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', color: 'hsl(var(--primary))' }}>
+                    {project.title}
+                  </h3>
+                  <p style={{ color: 'hsl(var(--muted-foreground))', marginBottom: '1.5rem', lineHeight: 1.6, flex: '1' }}>
+                    {project.description}
+                  </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
+                    {project.tags.map((tag, tagIndex) => (
+                      <span key={tagIndex} className="badge" style={{ fontSize: '0.75rem' }}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div style={{ display: 'flex', gap: '1rem' }}>
+                    <a 
+                      href={project.github} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      style={{ 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        gap: '0.5rem',
+                        color: 'hsl(var(--primary))',
+                        fontWeight: 600,
+                        textDecoration: 'none',
+                        transition: 'color 0.2s'
+                      }}
+                    >
+                      <Icons.Github />
+                      GitHub
+                    </a>
+                    <a 
+                      href={project.demo} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      style={{ 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        gap: '0.5rem',
+                        color: 'hsl(var(--primary))',
+                        fontWeight: 600,
+                        textDecoration: 'none',
+                        transition: 'color 0.2s'
+                      }}
+                    >
+                      <Icons.ExternalLink />
+                      Live Demo
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // Certifications Component
+    const Certifications = () => {
+      const certifications = [
+        {
+          category: "AI & Deep Learning",
+          items: [
+            "LangChain for LLM Application Development - DeepLearning.AI",
+            "Attention in Transformers: Concepts and Code in PyTorch - DeepLearning.AI",
+            "ACP: Agent Communication Protocol - DeepLearning.AI",
+            "Deep Learning & Neural Networks with Keras - IBM",
+            "Introduction to Generative AI - Google Cloud",
+            "Disaster Risk Monitoring Using Satellite Imagery - NVIDIA Deep Learning ",
+            "AI for All – From Basics to GenAI Practice - NVIDIA",
+            " Medical Software and AI - Yale University "
+            
+          ]
+        },
+        {
+          category: "NVIDIA & Advanced AI",
+          items: [
+            "Building RAG Agents with LLMs - NVIDIA",
+            "Learn OpenUSD: Using Attributes",
+            "Learn OpenUSD: Developing Data Exchange Pipelines",
+            "Develop, Customize, and Publish in Omniverse With Extensions",
+          ]
+        },
+        {
+          category: "Cybersecurity & Cloud",
+          items: [
+            "Introduction to cybersecurity - Cisco",
+            "Introduction to Computer Security - University of LONDON ",
+            "AWS Academy Graduate - AWS Academy Cloud Foundations"
+          
+          ]
+        },
+        {
+          category: "Healthcare & Biomedical",
+          items: [
+            "Biomedical Visualisation - University of Glasgow",
+            "Foundations of Healthcare Systems Engineering The Johns Hopkins University",
+          ]
+        },
+        
+      ];
+
+      const honors = [
+        "3rd Place - UJEN 2025 : Digital Eco-Innovation: AI & Cybersecurity for an Eco-Responsible Future",
+        "4rd Place  - Hack4Food V1 Hackathon IEEE Tunsia Section ",
+      ];
+
+      const volunteering = [
+        {
+          role: "Media Manager at : LEO (Kef Acropolis) - Lions Club International ",
+          description: "As the Social Media Manager at LEO Club Kef Acropolis, I lead the creation and management of digital content to promote our club's mission, events, and community initiatives. I work closely with our team to design impactful campaigns, increase engagement, and highlight the spirit of volunteerism. This role has strengthened my skills in communication, branding, and strategic planning, all while contributing to meaningful social causes.",
+          period: "2024 - Present"
+        },
+        {
+          role: "Member at 3ZERO Compus of Tunisia - Kef ",
+          description: "Member",
+          period: "2025 - 2026"
+        }
+      ];
+
+      return (
+        <section id="certifications">
+          <div className="glow-effect glow-accent" style={{ bottom: '20%', right: '30%', width: '20rem', height: '20rem', filter: 'blur(100px)', opacity: 0.1 }}></div>
+          
+          <div className="container">
+            <h2>Certifications & <span className="text-primary">Achievements</span></h2>
+            <p style={{ textAlign: 'center', color: 'hsl(var(--muted-foreground))', fontSize: '1.125rem', maxWidth: '42rem', margin: '0 auto 4rem' }}>
+              25+ Professional Certifications from Leading Institutions
+            </p>
+
+            <div style={{ marginBottom: '4rem' }}>
+              <h3 style={{ fontSize: '1.75rem', fontWeight: 700, marginBottom: '2rem', textAlign: 'center' }}>
+                Professional <span style={{ color: 'hsl(var(--primary))' }}>Certifications</span>
+              </h3>
+              <div className="grid grid-cols-2">
+                {certifications.map((cert, index) => (
+                  <div key={index} className="card hover-lift shadow-glow-sm">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
+                      <Icons.Award />
+                      <h4 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'hsl(var(--primary))' }}>
+                        {cert.category}
+                      </h4>
+                    </div>
+                    <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                      {cert.items.map((item, itemIndex) => (
+                        <li key={itemIndex} style={{ display: 'flex', gap: '0.5rem', alignItems: 'start' }}>
+                          <span style={{ color: 'hsl(var(--accent))', marginTop: '0.25rem' }}>•</span>
+                          <span style={{ color: 'hsl(var(--muted-foreground))' }}>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2" style={{ marginBottom: '4rem' }}>
+              <div className="card shadow-glow-sm" style={{ background: 'linear-gradient(135deg, hsl(220 80% 40%), hsl(207 90% 56%), hsl(185 100% 50%))', color: 'white' }}>
+                <h3 style={{ fontSize: '1.75rem', fontWeight: 700, marginBottom: '1.5rem' }}>
+                  Honors & Awards
+                </h3>
+                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  {honors.map((honor, index) => (
+                    <li key={index} style={{ display: 'flex', gap: '0.5rem', alignItems: 'start' }}>
+                      <span style={{ fontSize: '1.25rem' }}>🏆</span>
+                      <span>{honor}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="card hover-lift shadow-glow-sm">
+                <h3 style={{ fontSize: '1.75rem', fontWeight: 700, marginBottom: '1.5rem', color: 'hsl(var(--primary))' }}>
+                  Volunteering
+                </h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                  {volunteering.map((vol, index) => (
+                    <div key={index}>
+                      <h4 style={{ fontSize: '1.125rem', fontWeight: 700, marginBottom: '0.5rem' }}>{vol.role}</h4>
+                      <p style={{ color: 'hsl(var(--muted-foreground))', marginBottom: '0.25rem' }}>{vol.description}</p>
+                      <p style={{ color: 'hsl(var(--muted-foreground))', fontSize: '0.875rem' }}>{vol.period}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // Contact Component
+    const Contact = () => {
+      const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        message: ""
+      });
+      const [submitted, setSubmitted] = useState(false);
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        setSubmitted(true);
+        setTimeout(() => {
+          setFormData({ name: "", email: "", message: "" });
+          setSubmitted(false);
+        }, 3000);
+      };
+
+      const contactInfo = [
+        {
+          icon: <Icons.Mail />,
+          label: "Email",
+          value: "youssef.benletaifa@intek.u-jendouba.tn",
+          link: "mailto:youssef.benletaifa@intek.u-jendouba.tn"
+        },
+        {
+          icon: <Icons.Linkedin />,
+          label: "LinkedIn",
+          value: "Youssef BEN LETAIFA",
+          link: "https://www.linkedin.com/in/youssefbenletaifa/"
+        },
+        {
+          icon: <Icons.Github />,
+          label: "GitHub",
+          value: "@youssef-ben-letaifa",
+          link: "https://github.com/youssef-ben-letaifa"
+        },
+        {
+          icon: <Icons.MapPin />,
+          label: "Location",
+          value: "Sousse, Tunisia",
+          link: null
+        }
+      ];
+
+      return (
+        <section id="contact" style={{ background: 'hsl(var(--secondary) / 0.3)' }}>
+          <div className="glow-effect glow-primary" style={{ top: '5rem', right: '5rem', width: '24rem', height: '24rem', filter: 'blur(120px)', opacity: 0.1 }}></div>
+          <div className="glow-effect glow-accent" style={{ bottom: '5rem', left: '5rem', width: '20rem', height: '20rem', filter: 'blur(100px)', opacity: 0.1 }}></div>
+          
+          <div className="container">
+            <h2>Get In <span className="text-primary">Touch</span></h2>
+            <p style={{ textAlign: 'center', color: 'hsl(var(--muted-foreground))', fontSize: '1.125rem', maxWidth: '42rem', margin: '0 auto 4rem' }}>
+              Let's collaborate on your next project or discuss opportunities
+            </p>
+
+            <div className="grid grid-cols-2">
+              <div className="card shadow-glow-lg">
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1.5rem' }}>Send a Message</h3>
+                {submitted ? (
+                  <div style={{ padding: '2rem', textAlign: 'center', background: 'hsl(var(--primary) / 0.1)', borderRadius: '0.5rem', border: '1px solid hsl(var(--primary))' }}>
+                    <p style={{ fontSize: '1.25rem', color: 'hsl(var(--primary))' }}>✓ Message Sent!</p>
+                    <p style={{ color: 'hsl(var(--muted-foreground))', marginTop: '0.5rem' }}>Thank you for reaching out. I'll get back to you soon.</p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit}>
+                    <div style={{ marginBottom: '1.5rem' }}>
+                      <label htmlFor="name">Name</label>
+                      <input
+                        id="name"
+                        type="text"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="Your name"
+                        required
+                      />
+                    </div>
+                    
+                    <div style={{ marginBottom: '1.5rem' }}>
+                      <label htmlFor="email">Email</label>
+                      <input
+                        id="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="your.email@example.com"
+                        required
+                      />
+                    </div>
+                    
+                    <div style={{ marginBottom: '1.5rem' }}>
+                      <label htmlFor="message">Message</label>
+                      <textarea
+                        id="message"
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        placeholder="Tell me about your project..."
+                        required
+                      />
+                    </div>
+                    
+                    <button type="submit" className="btn-primary" style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
+                      <Icons.Send />
+                      Send Message
+                    </button>
+                  </form>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+                <div className="card shadow-glow-lg">
+                  <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1.5rem' }}>Contact Information</h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                    {contactInfo.map((info, index) => (
+                      <div key={index} style={{ display: 'flex', gap: '1rem', alignItems: 'start' }}>
+                        <div style={{ padding: '0.75rem', borderRadius: '0.75rem', background: 'hsl(var(--primary) / 0.1)', color: 'hsl(var(--primary))' }}>
+                          {info.icon}
+                        </div>
+                        <div style={{ flex: 1 }}>
+                          <p style={{ fontSize: '0.875rem', color: 'hsl(var(--muted-foreground))', marginBottom: '0.25rem' }}>{info.label}</p>
+                          {info.link ? (
+                            <a
+                              href={info.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{ fontWeight: 600, color: 'hsl(var(--foreground))', textDecoration: 'none' }}
+                            >
+                              {info.value}
+                            </a>
+                          ) : (
+                            <p style={{ fontWeight: 600 }}>{info.value}</p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="card shadow-glow-lg" style={{ background: 'linear-gradient(135deg, hsl(220 80% 40%), hsl(207 90% 56%), hsl(185 100% 50%))', color: 'white' }}>
+                  <h3 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>Let's Build Something Amazing</h3>
+                  <p style={{ marginBottom: '1.5rem', lineHeight: 1.7 }}>
+                    I'm always interested in hearing about new projects and opportunities. 
+                    Whether you have a question or just want to say hi, feel free to reach out!
+                  </p>
+                  <div style={{ display: 'flex', gap: '1rem' }}>
+                    <a 
+                      href="https://github.com/youssef-ben-letaifa"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ 
+                        padding: '0.75rem', 
+                        borderRadius: '50%', 
+                        background: 'rgba(255,255,255,0.2)', 
+                        display: 'flex',
+                        transition: 'background 0.3s'
+                      }}
+                    >
+                      <Icons.Github />
+                    </a>
+                    <a 
+                      href="https://www.linkedin.com/in/youssefbenletaifa/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ 
+                        padding: '0.75rem', 
+                        borderRadius: '50%', 
+                        background: 'rgba(255,255,255,0.2)', 
+                        display: 'flex',
+                        transition: 'background 0.3s'
+                      }}
+                    >
+                      <Icons.Linkedin />
+                    </a>
+                    <a 
+                      href="mailto:youssef.benletaifa@intek.u-jendouba.tn"
+                      style={{ 
+                        padding: '0.75rem', 
+                        borderRadius: '50%', 
+                        background: 'rgba(255,255,255,0.2)', 
+                        display: 'flex',
+                        transition: 'background 0.3s'
+                      }}
+                    >
+                      <Icons.Mail />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    // Footer Component
+    const Footer = () => {
+      return (
+        <footer>
+          <div className="container">
+            <div className="footer-content">
+              <p style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center' }}>
+                Made with <span className="heart-icon"><Icons.Heart /></span> by Youssef BEN LETAIFA
+              </p>
+              <p style={{ fontSize: '0.875rem' }}>
+                © {new Date().getFullYear()} All rights reserved
+              </p>
+            </div>
+          </div>
+        </footer>
+      );
+    };
+
+    // Main App Component
+    const App = () => {
+      return (
+        <>
+          <Header />
+          <Hero />
+          <About />
+          <Skills />
+          <Experience />
+          <Projects />
+          <Certifications />
+          <Contact />
+          <Footer />
+        </>
+      );
+    };
+
+    // Render App
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
